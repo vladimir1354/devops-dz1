@@ -19,5 +19,5 @@ docker run -d --name kachan-01-web \
 
 SECONDS=0
 until curl -sf -m 3 localhost:8003/notes > /dev/null || [ $SECONDS -ge 60 ]; do sleep 2; done
-curl -s localhost:8003/notes
+curl -s localhost:8003/notes | python3 -m json.tool --no-ensure-ascii
 echo
